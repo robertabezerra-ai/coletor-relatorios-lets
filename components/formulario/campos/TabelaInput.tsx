@@ -4,6 +4,7 @@ import { useEffect, useState, type ChangeEvent } from "react";
 import { normalizarOpcoes, type ColunaTabela } from "@/lib/schema";
 import { EQUIPE_LETS } from "@/lib/equipeLets";
 import { useAnoRelatorio } from "@/components/formulario/AnoRelatorioContext";
+import { InputNumeroBR } from "@/components/formulario/campos/InputNumeroBR";
 
 export type LinhaTabela = Record<string, unknown>;
 
@@ -205,11 +206,10 @@ function CelulaTabela({
 
   if (coluna.tipo === "numero") {
     return (
-      <input
-        type="number"
+      <InputNumeroBR
         aria-label={coluna.rotulo}
-        value={valor === null || valor === undefined ? "" : (valor as number)}
-        onChange={(event) => onChange(event.target.value === "" ? null : Number(event.target.value))}
+        valor={valor as number | null | undefined}
+        onChange={onChange}
         placeholder={dica}
         className="w-full border border-tinta/20 px-2 py-1 text-tinta focus-visible:border-vermelho"
       />

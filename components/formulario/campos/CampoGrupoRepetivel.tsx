@@ -1,6 +1,7 @@
 "use client";
 
 import { useAutosaveCampo } from "@/hooks/useAutosaveCampo";
+import { InputNumeroBR } from "@/components/formulario/campos/InputNumeroBR";
 import { CampoWrapper } from "@/components/formulario/campos/CampoWrapper";
 import { SerieMensalInput } from "@/components/formulario/campos/SerieMensalInput";
 import { TabelaInput, linhaVaziaTabela, type LinhaTabela } from "@/components/formulario/campos/TabelaInput";
@@ -313,11 +314,10 @@ function CampoFilho({
     return (
       <div className="flex flex-col gap-2">
         {rotulo}
-        <input
+        <InputNumeroBR
           id={idPrefix}
-          type="number"
-          value={valor === null || valor === undefined ? "" : (valor as number)}
-          onChange={(event) => onChange(event.target.value === "" ? null : Number(event.target.value))}
+          valor={valor as number | null | undefined}
+          onChange={onChange}
           className="border border-tinta/20 px-3 py-2 text-tinta focus-visible:border-vermelho"
         />
       </div>

@@ -3,6 +3,7 @@
 import { useAutosaveCampo } from "@/hooks/useAutosaveCampo";
 import { CampoWrapper } from "@/components/formulario/campos/CampoWrapper";
 import type { Campo } from "@/lib/schema";
+import { InputNumeroBR } from "@/components/formulario/campos/InputNumeroBR";
 
 export function CampoNumero({
   campo,
@@ -25,13 +26,10 @@ export function CampoNumero({
             R$
           </span>
         )}
-        <input
+        <InputNumeroBR
           id={campo.id}
-          type="number"
-          value={valor === null || valor === undefined ? "" : (valor as number)}
-          onChange={(event) =>
-            setValor(event.target.value === "" ? null : Number(event.target.value))
-          }
+          valor={valor as number | null | undefined}
+          onChange={setValor}
           className="min-w-0 flex-1 border border-tinta/20 px-3 py-2 text-tinta focus-visible:border-vermelho"
         />
       </div>
