@@ -54,7 +54,7 @@ export const EQUIPE_LETS: MembroEquipe[] = [
   { nome: "Carolina Garcia", cargo: "Colaboradora", foto: "2026/05/CG.png" },
   { nome: "Duisa Lorrana Ferreira", cargo: "Colaboradora", foto: "2026/05/DL.png" },
   { nome: "Érica Rodrigues", cargo: "Colaboradora", foto: "2026/05/erica.png" },
-  { nome: "Gabriela Mendoça", cargo: "Estagiária", foto: "2026/05/GM.png" },
+  { nome: "Gabriela Mendonça", cargo: "Estagiária", foto: "2026/05/GM.png" },
   { nome: "Laylla Cabral", cargo: "Colaboradora", foto: "2026/05/LC.png" },
   { nome: "Letícia Oliveira", cargo: "Estagiária", foto: "2026/07/Leticia.png" },
   { nome: "Lucas Luz", cargo: "Colaborador", foto: "2026/05/LL.png" },
