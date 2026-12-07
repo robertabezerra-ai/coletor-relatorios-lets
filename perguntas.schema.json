@@ -1190,7 +1190,6 @@
           "tipo": "tabela",
           "nivel": "essencial",
           "min": 1,
-          "max": 8,
           "formato": "Um bloco por iniciativa, sem divisão por trimestre.",
           "mostrarSe": {
             "campoId": "planejamento.modo",
