@@ -761,8 +761,17 @@ function partesIniciativa(txt){
   }).filter(b=>b.txt);
   return {desc:limpa(t.slice(0,achados[0].index)),blocos};
 }
-function htmlIniciativa(txt,classe){
+function htmlIniciativa(txt,classe,resultado,indicadores){
   const p=partesIniciativa(txt);
+  /* Campos próprios (opcionais) valem mais que o texto antigo com rótulo;
+     em branco, não aparece nada no relatório. */
+  const cap=x=>{x=String(x??"").trim();return x.charAt(0).toUpperCase()+x.slice(1)};
+  [["Resultado esperado",resultado],["Indicadores de acompanhamento",indicadores]].forEach(([rot,v])=>{
+    if(!cap(v)) return;
+    const i=p.blocos.findIndex(b=>b.rot===rot);
+    if(i>=0) p.blocos[i].txt=cap(v); else p.blocos.push({rot,txt:cap(v)});
+  });
+  p.blocos.sort((a,b)=>(a.rot==="Resultado esperado"?0:1)-(b.rot==="Resultado esperado"?0:1));
   return (p.desc?`<p class="${classe}">${esc(p.desc)}</p>`:"")+
     p.blocos.map(b=>`<div class="ini-bloco"><strong>${b.rot}</strong><p class="${classe}">${esc(b.txt)}</p></div>`).join("");
 }
@@ -932,11 +941,11 @@ const REGISTRO = [
    ${D.planejamento.modo==="blocos" ? `
    <div class="grid g3 reveal">${D.planejamento.blocos.map(b=>`<div class="card">
      <div class="card-h"><h3>${esc(b.titulo)}</h3></div>
-     ${htmlIniciativa(b.texto,"kpi-note")}</div>`).join("")}</div>` : `
+     ${htmlIniciativa(b.texto,"kpi-note",b.resultado,b.indicadores)}</div>`).join("")}</div>` : `
    <div class="grid g4 reveal">${D.planejamento.trimestres.map(q=>`<div class="q">
      <h4>${esc(q.nome)}</h4>
      ${q.itens.map(it=>`<div class="q-item"><strong>${esc(it.t)}</strong>
-       ${htmlIniciativa(it.d,"q-desc")}</div>`).join("")}</div>`).join("")}</div>`}`},
+       ${htmlIniciativa(it.d,"q-desc",it.r,it.i)}</div>`).join("")}</div>`).join("")}</div>`}`},
 
  {id:"acompanhamentosFuturos", nav:"Acompanhamentos", bg:"cream", build:n=>`
    ${head(n,"Acompanhamentos estratégicos futuros",esc(D.acompanhamentos.titulo))}

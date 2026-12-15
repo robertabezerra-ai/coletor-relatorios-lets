@@ -1179,6 +1179,16 @@
                   "id": "d",
                   "rotulo": "Descrição",
                   "tipo": "texto"
+                },
+                {
+                  "id": "r",
+                  "rotulo": "Resultado esperado (opcional)",
+                  "tipo": "texto"
+                },
+                {
+                  "id": "i",
+                  "rotulo": "Indicadores de acompanhamento (opcional)",
+                  "tipo": "texto"
                 }
               ]
             }
@@ -1205,6 +1215,16 @@
               "id": "texto",
               "rotulo": "Descrição",
               "tipo": "textoLongo"
+            },
+            {
+              "id": "resultado",
+              "rotulo": "Resultado esperado (opcional)",
+              "tipo": "texto"
+            },
+            {
+              "id": "indicadores",
+              "rotulo": "Indicadores de acompanhamento (opcional)",
+              "tipo": "texto"
             }
           ]
         }
