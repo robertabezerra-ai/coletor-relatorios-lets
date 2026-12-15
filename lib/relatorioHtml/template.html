@@ -316,6 +316,10 @@ a.clip:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(29,29,27,.08
 .q-item:last-child{border:0}
 .q-item strong{display:block;font-weight:500;font-size:.94rem;margin-bottom:.26rem;letter-spacing:-.01em}
 .q-item span{font-size:.83rem;color:var(--ink-70);line-height:1.45;display:block}
+.q-desc{font-size:.83rem;color:var(--ink-70);line-height:1.45;margin:0}
+.ini-bloco{margin-top:.9rem}
+.ini-bloco strong{display:block;font-weight:700;font-size:.8rem;color:var(--ink);margin-bottom:.15rem}
+.q-item .ini-bloco strong{font-size:.78rem}
 .q-item em{font-style:normal;display:inline-block;font-size:.61rem;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-45);border:1px solid var(--ink-12);
   padding:.15rem .48rem;margin-top:.55rem;font-weight:600}
@@ -740,6 +744,29 @@ const D=DADOS;
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const nf  = n => Number(n).toLocaleString("pt-BR");
 
+/* Descrição de iniciativa: "Resultado esperado:" e "Indicadores de
+   acompanhamento:" viram blocos próprios, com título em negrito, em vez de
+   ficarem emendados no mesmo parágrafo (o "|" que separava some). */
+function partesIniciativa(txt){
+  const t=String(txt??"");
+  const re=/\s*\|?\s*(Resultados? esperados?|Indicadores de acompanhamento)\s*:\s*/gi;
+  const achados=[...t.matchAll(re)];
+  const limpa=x=>x.replace(/^[\s|]+|[\s|]+$/g,"");
+  if(!achados.length) return {desc:limpa(t),blocos:[]};
+  const blocos=achados.map((m,i)=>{
+    const fim=i+1<achados.length?achados[i+1].index:t.length;
+    const rot=/indicadores/i.test(m[1])?"Indicadores de acompanhamento":"Resultado esperado";
+    const x=limpa(t.slice(m.index+m[0].length,fim));
+    return {rot,txt:x.charAt(0).toUpperCase()+x.slice(1)};
+  }).filter(b=>b.txt);
+  return {desc:limpa(t.slice(0,achados[0].index)),blocos};
+}
+function htmlIniciativa(txt,classe){
+  const p=partesIniciativa(txt);
+  return (p.desc?`<p class="${classe}">${esc(p.desc)}</p>`:"")+
+    p.blocos.map(b=>`<div class="ini-bloco"><strong>${b.rot}</strong><p class="${classe}">${esc(b.txt)}</p></div>`).join("");
+}
+
 /* ---------- espaços reservados de imagem ---------- */
 function PH(txt,w,h,dark){
   w=w||900;h=h||675;
@@ -905,11 +932,11 @@ const REGISTRO = [
    ${D.planejamento.modo==="blocos" ? `
    <div class="grid g3 reveal">${D.planejamento.blocos.map(b=>`<div class="card">
      <div class="card-h"><h3>${esc(b.titulo)}</h3></div>
-     <p class="kpi-note">${esc(b.texto)}</p></div>`).join("")}</div>` : `
+     ${htmlIniciativa(b.texto,"kpi-note")}</div>`).join("")}</div>` : `
    <div class="grid g4 reveal">${D.planejamento.trimestres.map(q=>`<div class="q">
      <h4>${esc(q.nome)}</h4>
      ${q.itens.map(it=>`<div class="q-item"><strong>${esc(it.t)}</strong>
-       <span>${esc(it.d)}</span></div>`).join("")}</div>`).join("")}</div>`}`},
+       ${htmlIniciativa(it.d,"q-desc")}</div>`).join("")}</div>`).join("")}</div>`}`},
 
  {id:"acompanhamentosFuturos", nav:"Acompanhamentos", bg:"cream", build:n=>`
    ${head(n,"Acompanhamentos estratégicos futuros",esc(D.acompanhamentos.titulo))}
