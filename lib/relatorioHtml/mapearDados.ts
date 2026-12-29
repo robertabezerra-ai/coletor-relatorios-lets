@@ -296,10 +296,21 @@ function trimestresParaTemplate(respostas: Record<string, unknown>) {
   const nomes = campo?.itensFixos ?? ["1º Trimestre", "2º Trimestre", "3º Trimestre", "4º Trimestre"];
   const brutos = lista<{ itens?: unknown }>(respostas, "planejamento.trimestres");
 
-  return nomes.map((nome, indice) => ({
-    nome,
-    itens: Array.isArray(brutos[indice]?.itens) ? brutos[indice]!.itens : [],
-  }));
+  // No relatório final só entra o que foi preenchido: linhas em branco somem,
+  // e o trimestre que ficar sem nenhuma iniciativa também.
+  return nomes
+    .map((nome, indice) => {
+      const itens = Array.isArray(brutos[indice]?.itens)
+        ? (brutos[indice]!.itens as Record<string, unknown>[])
+        : [];
+      return {
+        nome,
+        itens: itens.filter((item) =>
+          Object.values(item ?? {}).some((v) => String(v ?? "").trim() !== ""),
+        ),
+      };
+    })
+    .filter((trimestre) => trimestre.itens.length > 0);
 }
 
 function bulletsPreenchidos(respostas: Record<string, unknown>, id: string) {
